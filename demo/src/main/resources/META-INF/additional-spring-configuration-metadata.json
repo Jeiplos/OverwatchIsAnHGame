@@ -1,0 +1,5 @@
+{"properties": [{
+  "name": "screen.index",
+  "type": "java.lang.Integer",
+  "description": "A description for 'screen.index'"
+}]}
