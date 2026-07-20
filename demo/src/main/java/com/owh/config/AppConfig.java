@@ -1,5 +1,8 @@
 package com.owh.config;
 
+import org.bytedeco.javacv.Java2DFrameConverter;
+import org.bytedeco.javacv.OpenCVFrameConverter;
+import org.bytedeco.javacv.OpenCVFrameConverter.ToMat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -52,4 +55,17 @@ public class AppConfig {
         log.info("===== Robot 正在创建 =====");
         return new Robot();
     }
+
+
+    @Bean
+    public Java2DFrameConverter java2DFrameConverter() {
+
+        return new Java2DFrameConverter();
+
+    }
+
+    @Bean
+    public ToMat frameToMatConverter() {
+        return new ToMat();
+    } 
 }
