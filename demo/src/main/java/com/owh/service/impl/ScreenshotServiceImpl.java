@@ -25,9 +25,7 @@ public class ScreenshotServiceImpl implements ScreenshotService {
     @Override
     public File screenshot() {
         
-        Rectangle rectangle = screen.getDefaultConfiguration().getBounds();
-        BufferedImage image = robot.createScreenCapture(rectangle);
-
+        BufferedImage image = this.screenshotAsBufferedImage();
         File file = new File("ScreenShot.png");
 
         try {
@@ -42,6 +40,12 @@ public class ScreenshotServiceImpl implements ScreenshotService {
             throw new RuntimeException(e);
         }
         // return null;
+    }
+
+    public BufferedImage screenshotAsBufferedImage() {
+        Rectangle rectangle = screen.getDefaultConfiguration().getBounds();
+        BufferedImage image = robot.createScreenCapture(rectangle);
+        return image;
     }
 
 }

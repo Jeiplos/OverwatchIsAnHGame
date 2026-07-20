@@ -1,7 +1,6 @@
 package com.owh.config;
 
 import org.bytedeco.javacv.Java2DFrameConverter;
-import org.bytedeco.javacv.OpenCVFrameConverter;
 import org.bytedeco.javacv.OpenCVFrameConverter.ToMat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
