@@ -1,6 +1,8 @@
 package com.owh.config;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.bytedeco.opencv.opencv_core.Rect;
 import org.springframework.context.annotation.Bean;
@@ -11,10 +13,16 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import java.awt.*;
+import java.lang.reflect.Array;
 
 @Slf4j
 @Configuration
 public class ScreenConfig {
+
+    public static final List<Integer> LOCATION_Y_HEROES_SNAPSHOTS = List.of(
+            377, 509, 641, 773, 905,
+            1189, 1321, 1453, 1585, 1717);
+    public static final Integer LOCATION_X_HEROES_SNAPSHOTS = 692;
 
     @Value("${screen.index:0}")
     private int screenIndex;
@@ -52,25 +60,27 @@ public class ScreenConfig {
 
     @Bean
     // @Qualifier("SnapZones")
-    //框架里只有一种这个类型的Bean时不用带别名
+    // 框架里只有一种这个类型的Bean时不用带别名
     public List<Rect> snapZones(GraphicsDevice screen) {
 
         DisplayMode dm = screen.getDisplayMode();
 
         if (dm.getHeight() == EEnum.FOURK.code) {
 
-            return List.of(
-                new Rect(692,377, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,509, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,641, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,773, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,905, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,1189, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,1321, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,1453, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,1585, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
-                new Rect(692,1717, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code)
-            );
+            return ScreenConfig.LOCATION_Y_HEROES_SNAPSHOTS.stream()
+                    .map(y -> new Rect(LOCATION_X_HEROES_SNAPSHOTS, y, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code))
+                    .collect(Collectors.toList());
+            // return List.of(
+            //         new Rect(692, 377, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 509, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 641, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 773, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 905, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 1189, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 1321, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 1453, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 1585, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code),
+            //         new Rect(692, 1717, EEnum.SNAPLONG.code, EEnum.SNAPLONG.code));
         }
         return List.of();
 

@@ -25,4 +25,9 @@ public class ServiceTest {
         this.s.process();
     }
 
+    @Test
+    public void testPrepareHeroes() {
+
+        this.s.prepareHeroes();
+    }
 }
