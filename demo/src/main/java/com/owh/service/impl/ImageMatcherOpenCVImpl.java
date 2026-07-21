@@ -33,13 +33,13 @@ public class ImageMatcherOpenCVImpl implements ImageMatcher {
 
         // 转换成灰度
         Mat sourceGray = new Mat();
-        Mat templateGray = new Mat();
+        // Mat templateGray = new Mat();
 
         cvtColor(source, sourceGray, COLOR_BGR2GRAY);
-        cvtColor(template, templateGray, COLOR_BGR2GRAY);
+        // cvtColor(template, templateGray, COLOR_BGR2GRAY); //启动时已缓存灰度图
 
         Mat result = new Mat();
-        matchTemplate(sourceGray, templateGray, result, TM_CCOEFF_NORMED);
+        matchTemplate(sourceGray, template, result, TM_CCOEFF_NORMED);
 
         // 获取最大匹配值
         // DoublePointer minVal = new DoublePointer(1);

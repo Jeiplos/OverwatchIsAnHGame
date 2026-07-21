@@ -1,5 +1,7 @@
 package com.owh.utils;
 
+import static org.bytedeco.opencv.global.opencv_imgproc.*;
+
 import java.awt.image.BufferedImage;
 
 import org.bytedeco.javacv.Frame;
@@ -32,6 +34,13 @@ public class ImageConverter {
         Frame frame = converter.convert(image);
         //opencv 从 frame 转换到 mat
         return toMatConverter.convert(frame);
+    }
+
+    public Mat cvtToGray(Mat imgMat) {
+
+        Mat grayMat = new Mat();
+        cvtColor(imgMat, grayMat, COLOR_BGR2GRAY);
+        return grayMat;
     }
 
     public Mat roiMat(Mat fullMat, Rect rect) {

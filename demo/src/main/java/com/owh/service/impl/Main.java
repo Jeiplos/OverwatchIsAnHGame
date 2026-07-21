@@ -75,7 +75,7 @@ public class Main {
         List<BufferedImage> fileList = this.loadImagesByPrefix();
         List<BufferedImage> snapImages = this.getSubImages(fileList);
 
-        Path outputDir = Paths.get(this.dir + "output");
+        Path outputDir = Paths.get(this.dir + "/output");
         if (!Files.exists(outputDir)) {
             try {
                 Files.createDirectories(outputDir);
@@ -92,7 +92,7 @@ public class Main {
             if (image == null) 
                 continue;
 
-            String fileName = String.format("%s_$0" + "d.png", "hero", i+1);
+            String fileName = String.format("%s_%d" + ".png", "hero", i+1);
             Path outputPath = outputDir.resolve(fileName);
 
             try {
@@ -145,7 +145,7 @@ public class Main {
                     .filter(v -> v != null)
                     .flatMap(image -> {
                         return ScreenConfig.LOCATION_Y_HEROES_SNAPSHOTS.stream()
-                                .map(y -> image.getSubimage(ScreenConfig.LOCATION_X_HEROES_SNAPSHOTS, y, 128, 128));
+                                .map(y -> image.getSubimage(ScreenConfig.LOCATION_X_HEROES_SNAPSHOTS, y, 128, 128)); //在没有威能时窗口会小100px...
                     })
                     .collect(Collectors.toList());
 
